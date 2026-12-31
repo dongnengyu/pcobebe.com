@@ -80,6 +80,8 @@
       transition: transform .2s;
     }
     .btn:hover { transform: translateY(-2px); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-contact { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
     .hero-photo {
       aspect-ratio: 1; border-radius: 46% 54% 50% 50% / 55% 48% 52% 45%;
       background: var(--ginger-soft); overflow: hidden;
@@ -164,6 +166,8 @@
       .hero .tag { margin-bottom: 10px; }
       .hero h1 { font-size: 2.3rem; }
       .hero p { font-size: 1rem; margin: 12px auto 22px; }
+      .actions { justify-content: center; gap: 10px; }
+      .actions .btn { padding: 11px 18px; font-size: .95rem; }
 
       .profile { grid-template-columns: 1fr 1fr; gap: 10px; }
       .card { padding: 14px 16px; border-radius: 16px; }
@@ -219,7 +223,10 @@
         <span class="tag" data-i18n="tag">เมี้ยว · ยินดีต้อนรับสู่บ้านของเรา</span>
         <h1 data-i18n-html="title">สวัสดี เราชื่อ<br><em>Coco</em></h1>
         <p data-i18n="intro">แมวขนยาวสีเทาควันบุหรี่ ตาสีอำพัน มีเขี้ยวเล็ก ๆ โผล่ออกมาหนึ่งซี่ ชอบนอนบนโต๊ะทำงาน ชอบอาหารเปียก และชอบให้ลูบพุงที่สุด</p>
-        <a class="btn" href="#gallery" data-i18n="cta">ดูรูปของเรา →</a>
+        <div class="actions">
+          <a class="btn" href="#gallery" data-i18n="cta">ดูรูปของเรา →</a>
+          <a class="btn btn-contact" href="https://www.instagram.com/kannjana_411/" target="_blank" rel="noopener" data-i18n="contact">💬 ติดต่อเจ้าของ</a>
+        </div>
       </div>
       <div class="hero-photo">
         <img src="images/desk.jpg" alt="Coco">
@@ -296,7 +303,7 @@
         tag: "喵 · 欢迎来到我的小窝",
         title: "你好，我是<br><em>Coco</em>",
         intro: "一只烟灰色的长毛猫，琥珀色的大眼睛，嘴边总露着一颗小虎牙。爱趴在办公桌上，爱吃罐罐，最爱被摸肚皮。",
-        cta: "看看我的照片 →",
+        cta: "看看我的照片 →", contact: "💬 联系主人",
         aboutTitle: "小档案",
         kName: "名字", kBreed: "品种", vBreed: "短脚长毛猫", kBirthday: "出生年份", vBirthday: "2025 年", kGender: "性别", vGender: "男孩子 ♂",
         kColor: "毛色", vColor: "烟灰色 🩶", kSpecial: "特征", vSpecial: "露出的小虎牙 🦷",
@@ -312,7 +319,7 @@
         tag: "Meow · Welcome to my little home",
         title: "Hi, I'm<br><em>Coco</em>",
         intro: "A fluffy smoke-grey longhair with big amber eyes and one tiny fang that always peeks out. I love napping on desks, wet food, and belly rubs most of all.",
-        cta: "See my photos →",
+        cta: "See my photos →", contact: "💬 Contact owner",
         aboutTitle: "Profile",
         kName: "Name", kBreed: "Breed", vBreed: "Short-legged longhair", kBirthday: "Born", vBirthday: "2025", kGender: "Gender", vGender: "Boy ♂",
         kColor: "Coat", vColor: "Smoke grey 🩶", kSpecial: "Signature", vSpecial: "Tiny peeking fang 🦷",
