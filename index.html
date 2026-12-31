@@ -2,8 +2,9 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Coco · บ้านของน้องแมว</title>
+  <meta name="theme-color" content="#fbf6ee">
   <meta name="description" content="โฮมเพจของน้องแมว Coco: ชีวิตประจำวัน อัลบั้มรูป และโปรไฟล์">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
   <style>
@@ -118,14 +119,6 @@
     .gallery .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .gallery figcaption { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 8px; }
 
-    /* 日记 */
-    .diary { display: grid; gap: 14px; }
-    .entry {
-      display: grid; grid-template-columns: 110px 1fr; gap: 20px;
-      background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 20px 24px;
-    }
-    .entry time { color: var(--ginger); font-weight: 700; font-size: .95rem; }
 
     footer {
       text-align: center; color: var(--muted); font-size: .88rem;
@@ -133,12 +126,64 @@
     }
     footer .paws { font-size: 1.3rem; letter-spacing: .5em; margin-bottom: 8px; }
 
+    /* 底部标签栏，只在手机上显示 */
+    .tabbar { display: none; }
+
+    /* 点开大图 */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 50; display: none;
+      align-items: center; justify-content: center;
+      background: rgba(30, 22, 18, .92); padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 82vh; border-radius: 14px; }
+    .lightbox p { position: absolute; bottom: calc(24px + env(safe-area-inset-bottom)); left: 0; right: 0; text-align: center; color: #fff; }
+    .lightbox button {
+      position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 16px;
+      width: 40px; height: 40px; border-radius: 50%; border: 0;
+      background: rgba(255,255,255,.15); color: #fff; font-size: 1.4rem; cursor: pointer;
+    }
+    .gallery figure { cursor: zoom-in; }
+
     @media (max-width: 760px) {
-      .hero { grid-template-columns: 1fr; text-align: center; gap: 32px; padding-top: 40px; }
-      .hero p { margin-left: auto; margin-right: auto; }
-      .hero-photo { max-width: 320px; margin: 0 auto; }
+      body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); overflow-x: hidden; }
+      nav { padding: 10px 16px; }
       nav ul { display: none; }
-      .entry { grid-template-columns: 1fr; gap: 4px; }
+      main { padding: 0 16px; }
+      section { padding: 40px 0 8px; scroll-margin-top: 56px; }
+      h2 { margin-bottom: 18px; }
+
+      .hero { grid-template-columns: 1fr; text-align: center; gap: 22px; padding-top: 24px; }
+      .hero-photo { order: -1; width: 72%; max-width: 300px; margin: 0 auto; border-width: 5px; }
+      .hero .tag { margin-bottom: 10px; }
+      .hero h1 { font-size: 2.3rem; }
+      .hero p { font-size: 1rem; margin: 12px auto 22px; }
+
+      .profile { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .card { padding: 14px 16px; border-radius: 16px; }
+      .card .v { font-size: 1.02rem; }
+      .traits { gap: 8px; }
+      .traits span { padding: 4px 12px; font-size: .85rem; }
+
+      .gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .gallery figure, .gallery figure:nth-child(odd), .gallery figure:nth-child(even) { transform: none; padding: 6px 6px 8px; border-radius: 14px; }
+      .gallery .ph { border-radius: 10px; }
+      .gallery figcaption { font-size: .78rem; line-height: 1.4; margin-top: 6px; }
+      footer { padding: 40px 16px 24px; }
+
+      .tabbar {
+        display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+        background: rgba(255, 253, 249, .95); backdrop-filter: blur(10px);
+        border-top: 1px solid var(--line);
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      }
+      .tabbar a {
+        flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px;
+        text-decoration: none; color: var(--muted); font-size: .72rem; padding: 4px 0;
+      }
+      .tabbar a b { font-weight: 500; }
+      .tabbar a span { font-size: 1.3rem; line-height: 1.2; }
+      .tabbar a:active { color: var(--ginger); }
     }
   </style>
 </head>
@@ -150,7 +195,6 @@
       <ul>
         <li><a href="#about" data-i18n="navAbout">โปรไฟล์</a></li>
         <li><a href="#gallery" data-i18n="navGallery">อัลบั้ม</a></li>
-        <li><a href="#diary" data-i18n="navDiary">ไดอารี่</a></li>
       </ul>
       <div class="lang" role="group" aria-label="Language">
         <button data-lang="th" class="on">ไทย</button>
@@ -205,19 +249,6 @@
       </div>
     </section>
 
-    <section id="diary">
-      <h2 data-i18n="diaryTitle">ไดอารี่เหมียว</h2>
-      <div class="diary">
-        <article class="entry">
-          <time datetime="2027-01-01">2027.01.01</time>
-          <p data-i18n="d1">วันปีใหม่! โฮมเพจของฉันเปิดแล้ว ทาสบอกว่าจะถ่ายรูปฉันมาลงบ่อย ๆ ฉันขอนอนก่อนแล้วกัน</p>
-        </article>
-        <article class="entry">
-          <time data-i18n="tbd">รอเพิ่มข้อมูล</time>
-          <p data-i18n="d2">เขียนเรื่องราวประจำวันของ Coco ที่นี่……</p>
-        </article>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -225,11 +256,23 @@
     <span data-i18n="footer">© 2027 Coco · pcobebe.com · ทำด้วยความรักและอาหารเปียก</span>
   </footer>
 
+  <div class="tabbar" role="navigation" aria-label="Mobile">
+    <a href="#"><span>🏠</span><b data-i18n="navHome">หน้าแรก</b></a>
+    <a href="#about"><span>🐱</span><b data-i18n="navAbout">โปรไฟล์</b></a>
+    <a href="#gallery"><span>📷</span><b data-i18n="navGallery">อัลบั้ม</b></a>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <button aria-label="Close">×</button>
+    <img alt="">
+    <p></p>
+  </div>
+
   <script>
     const I18N = {
       zh: {
         pageTitle: "Coco · 猫咪的小窝",
-        navAbout: "档案", navGallery: "相册", navDiary: "日记",
+        navHome: "首页", navAbout: "档案", navGallery: "相册",
         tag: "喵 · 欢迎来到我的小窝",
         title: "你好，我是<br><em>Coco</em>",
         intro: "一只烟灰色的长毛猫，琥珀色的大眼睛，嘴边总露着一颗小虎牙。爱趴在办公桌上，爱吃罐罐，最爱被摸肚皮。",
@@ -241,14 +284,11 @@
         t1: "粘人", t2: "爱被摸肚皮", t3: "办公桌主管", t4: "罐罐品鉴师", t5: "琥珀大眼",
         galleryTitle: "相册",
         c1: "生日快乐 🎂", c2: "今天我替你上班 💻", c3: "恐龙装 🦖", c4: "我的小虎牙", c5: "摸摸肚子~", c6: "这把椅子归我了", c7: "球是我的，谁都别抢！⚽",
-        diaryTitle: "喵喵日记",
-        d1: "新年第一天！我的主页上线啦。两脚兽说以后会经常给我拍照放上来，我决定先睡一觉再说。",
-        d2: "在这里写下 Coco 的日常小故事……",
         footer: "© 2027 Coco · pcobebe.com · 用爱和罐罐制作"
       },
       en: {
         pageTitle: "Coco · A Cat's Little Home",
-        navAbout: "Profile", navGallery: "Gallery", navDiary: "Diary",
+        navHome: "Home", navAbout: "Profile", navGallery: "Gallery",
         tag: "Meow · Welcome to my little home",
         title: "Hi, I'm<br><em>Coco</em>",
         intro: "A fluffy smoke-grey longhair with big amber eyes and one tiny fang that always peeks out. I love napping on desks, wet food, and belly rubs most of all.",
@@ -260,9 +300,6 @@
         t1: "Cuddly", t2: "Belly-rub fan", t3: "Desk supervisor", t4: "Wet-food critic", t5: "Amber eyes",
         galleryTitle: "Gallery",
         c1: "Happy birthday 🎂", c2: "I'll work for you today 💻", c3: "Dino suit 🦖", c4: "My little fang", c5: "Belly rubs, please~", c6: "This chair is mine now", c7: "Nobody touches my ball! ⚽",
-        diaryTitle: "Meow Diary",
-        d1: "New Year's Day! My homepage is live. My human says they'll post photos of me often. I'll take a nap first.",
-        d2: "Write Coco's little daily stories here……",
         footer: "© 2027 Coco · pcobebe.com · Made with love and wet food"
       }
     };
@@ -285,6 +322,14 @@
     document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
     const saved = localStorage.getItem("lang");
     if (saved && saved !== "th" && I18N[saved]) setLang(saved);
+    const lb = document.getElementById("lightbox");
+    document.querySelectorAll(".gallery figure").forEach(f => f.addEventListener("click", () => {
+      lb.querySelector("img").src = f.querySelector("img").src;
+      lb.querySelector("p").textContent = f.querySelector("figcaption").textContent;
+      lb.classList.add("open");
+    }));
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
   </script>
 
 </body>
