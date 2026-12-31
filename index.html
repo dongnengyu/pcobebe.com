@@ -1,12 +1,291 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>pcobebe.com</title>
+  <title>Pcobebe · บ้านของน้องแมว</title>
+  <meta name="description" content="โฮมเพจของน้องแมว Pcobebe: ชีวิตประจำวัน อัลบั้มรูป และโปรไฟล์">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+  <style>
+    :root {
+      --cream: #fbf6ee;
+      --paper: #fffdf9;
+      --ink: #3b2f2a;
+      --muted: #8a7a70;
+      --ginger: #e8894a;
+      --ginger-soft: #f6d9c2;
+      --line: #eadfd2;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Sukhumvit Set", "Thonburi", "Noto Sans Thai", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.75;
+      background-image: radial-gradient(var(--line) 1.2px, transparent 1.2px);
+      background-size: 26px 26px;
+    }
+    a { color: inherit; }
+
+    /* 导航 */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 14px clamp(20px, 5vw, 64px);
+      background: rgba(251, 246, 238, .88);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: .02em; text-decoration: none; }
+    .logo span { color: var(--ginger); }
+    .nav-right { display: flex; align-items: center; gap: clamp(14px, 3vw, 32px); }
+    nav ul { display: flex; gap: clamp(12px, 3vw, 28px); list-style: none; }
+    nav ul a { text-decoration: none; color: var(--muted); font-size: .95rem; }
+    nav ul a:hover { color: var(--ginger); }
+    .lang { display: flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--paper); }
+    .lang button {
+      border: 0; background: none; padding: 4px 10px; font: inherit; font-size: .8rem;
+      color: var(--muted); cursor: pointer;
+    }
+    .lang button.on { background: var(--ink); color: var(--paper); }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+    section { padding: 72px 0 24px; }
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 28px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    h2::before { content: "🐾"; font-size: .8em; }
+
+    /* 首屏 */
+    .hero {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center;
+      padding-top: 64px;
+    }
+    .hero .tag {
+      display: inline-block; padding: 4px 14px; border-radius: 99px;
+      background: var(--ginger-soft); color: #a8541f; font-size: .85rem; font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(2.4rem, 6.5vw, 4.4rem); line-height: 1.2; letter-spacing: -.01em; }
+    .hero h1 em { font-style: normal; color: var(--ginger); }
+    .hero p { color: var(--muted); font-size: 1.1rem; margin: 20px 0 30px; max-width: 30em; }
+    .btn {
+      display: inline-block; padding: 12px 26px; border-radius: 99px;
+      background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600;
+      transition: transform .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .hero-photo {
+      aspect-ratio: 1; border-radius: 46% 54% 50% 50% / 55% 48% 52% 45%;
+      background: var(--ginger-soft); overflow: hidden;
+      border: 6px solid var(--paper);
+      box-shadow: 0 20px 50px -20px rgba(160, 90, 40, .35);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+
+    /* 档案卡 */
+    .profile {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;
+    }
+    .card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+    .card .k { color: var(--muted); font-size: .85rem; }
+    .card .v { font-size: 1.2rem; font-weight: 700; margin-top: 4px; }
+    .traits { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .traits span {
+      padding: 6px 16px; border-radius: 99px; background: var(--paper);
+      border: 1px dashed var(--ginger); color: #a8541f; font-size: .92rem;
+    }
+
+    /* 相册 */
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px;
+    }
+    .gallery figure {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+      padding: 10px 10px 12px; transition: transform .25s;
+    }
+    .gallery figure:nth-child(odd) { transform: rotate(-1.2deg); }
+    .gallery figure:nth-child(even) { transform: rotate(1deg); }
+    .gallery figure:hover { transform: rotate(0) scale(1.03); }
+    .gallery .ph { aspect-ratio: 4 / 5; border-radius: 12px; background: var(--ginger-soft); overflow: hidden; }
+    .gallery .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gallery figcaption { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 8px; }
+
+    /* 日记 */
+    .diary { display: grid; gap: 14px; }
+    .entry {
+      display: grid; grid-template-columns: 110px 1fr; gap: 20px;
+      background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+    .entry time { color: var(--ginger); font-weight: 700; font-size: .95rem; }
+
+    footer {
+      text-align: center; color: var(--muted); font-size: .88rem;
+      padding: 64px 20px 40px;
+    }
+    footer .paws { font-size: 1.3rem; letter-spacing: .5em; margin-bottom: 8px; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; text-align: center; gap: 32px; padding-top: 40px; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-photo { max-width: 320px; margin: 0 auto; }
+      nav ul { display: none; }
+      .entry { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
 </head>
 <body>
-  <h1>pcobebe.com</h1>
-  <p>网站建设中…</p>
+
+  <nav>
+    <a class="logo" href="#">Pco<span>bebe</span></a>
+    <div class="nav-right">
+      <ul>
+        <li><a href="#about" data-i18n="navAbout">โปรไฟล์</a></li>
+        <li><a href="#gallery" data-i18n="navGallery">อัลบั้ม</a></li>
+        <li><a href="#diary" data-i18n="navDiary">ไดอารี่</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="th" class="on">ไทย</button>
+        <button data-lang="zh">中文</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="tag" data-i18n="tag">เมี้ยว · ยินดีต้อนรับสู่บ้านของเรา</span>
+        <h1 data-i18n-html="title">สวัสดี เราชื่อ<br><em>Pcobebe</em></h1>
+        <p data-i18n="intro">แมวขนยาวสีเทาควันบุหรี่ ตาสีอำพัน มีเขี้ยวเล็ก ๆ โผล่ออกมาหนึ่งซี่ ชอบนอนบนโต๊ะทำงาน ชอบอาหารเปียก และชอบให้ลูบพุงที่สุด</p>
+        <a class="btn" href="#gallery" data-i18n="cta">ดูรูปของเรา →</a>
+      </div>
+      <div class="hero-photo">
+        <img src="images/desk.jpg" alt="Pcobebe">
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 data-i18n="aboutTitle">โปรไฟล์</h2>
+      <div class="profile">
+        <div class="card"><div class="k" data-i18n="kName">ชื่อ</div><div class="v">Pcobebe</div></div>
+        <div class="card"><div class="k" data-i18n="kBreed">สายพันธุ์</div><div class="v" data-i18n="tbd">รอเพิ่มข้อมูล</div></div>
+        <div class="card"><div class="k" data-i18n="kBirthday">วันเกิด</div><div class="v" data-i18n="tbd">รอเพิ่มข้อมูล</div></div>
+        <div class="card"><div class="k" data-i18n="kGender">เพศ</div><div class="v" data-i18n="tbd">รอเพิ่มข้อมูล</div></div>
+        <div class="card"><div class="k" data-i18n="kColor">สีขน</div><div class="v" data-i18n="vColor">เทาควันบุหรี่ 🩶</div></div>
+        <div class="card"><div class="k" data-i18n="kSpecial">จุดเด่น</div><div class="v" data-i18n="vSpecial">เขี้ยวเล็กโผล่ 🦷</div></div>
+      </div>
+      <div class="traits">
+        <span data-i18n="t1">ขี้อ้อน</span>
+        <span data-i18n="t2">ชอบให้ลูบพุง</span>
+        <span data-i18n="t3">ผู้จัดการโต๊ะทำงาน</span>
+        <span data-i18n="t4">นักชิมอาหารเปียก</span>
+        <span data-i18n="t5">ตาโตอำพัน</span>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2 data-i18n="galleryTitle">อัลบั้มรูป</h2>
+      <div class="gallery">
+        <figure><div class="ph"><img src="images/birthday.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c1">สุขสันต์วันเกิด 🎂</figcaption></figure>
+        <figure><div class="ph"><img src="images/desk.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c2">วันนี้ฉันทำงานแทนนะ 💻</figcaption></figure>
+        <figure><div class="ph"><img src="images/dino.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c3">ชุดไดโนเสาร์ 🦖</figcaption></figure>
+        <figure><div class="ph"><img src="images/closeup.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c4">เขี้ยวเล็กของฉัน</figcaption></figure>
+        <figure><div class="ph"><img src="images/belly.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c5">ลูบพุงหน่อย~</figcaption></figure>
+        <figure><div class="ph"><img src="images/chair.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c6">เก้าอี้ตัวนี้เป็นของฉัน</figcaption></figure>
+        <figure><div class="ph"><img src="images/ball.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c7">ลูกบอลนี้ห้ามแย่ง! ⚽</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="diary">
+      <h2 data-i18n="diaryTitle">ไดอารี่เหมียว</h2>
+      <div class="diary">
+        <article class="entry">
+          <time datetime="2027-01-01">2027.01.01</time>
+          <p data-i18n="d1">วันปีใหม่! โฮมเพจของฉันเปิดแล้ว ทาสบอกว่าจะถ่ายรูปฉันมาลงบ่อย ๆ ฉันขอนอนก่อนแล้วกัน</p>
+        </article>
+        <article class="entry">
+          <time data-i18n="tbd">รอเพิ่มข้อมูล</time>
+          <p data-i18n="d2">เขียนเรื่องราวประจำวันของ Pcobebe ที่นี่……</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="paws">🐾🐾🐾</div>
+    <span data-i18n="footer">© 2027 Pcobebe · pcobebe.com · ทำด้วยความรักและอาหารเปียก</span>
+  </footer>
+
+  <script>
+    const I18N = {
+      zh: {
+        pageTitle: "Pcobebe · 猫咪的小窝",
+        navAbout: "档案", navGallery: "相册", navDiary: "日记",
+        tag: "喵 · 欢迎来到我的小窝",
+        title: "你好，我是<br><em>Pcobebe</em>",
+        intro: "一只烟灰色的长毛猫，琥珀色的大眼睛，嘴边总露着一颗小虎牙。爱趴在办公桌上，爱吃罐罐，最爱被摸肚皮。",
+        cta: "看看我的照片 →",
+        aboutTitle: "小档案",
+        kName: "名字", kBreed: "品种", kBirthday: "生日", kGender: "性别",
+        kColor: "毛色", vColor: "烟灰色 🩶", kSpecial: "特征", vSpecial: "露出的小虎牙 🦷",
+        tbd: "待填写",
+        t1: "粘人", t2: "爱被摸肚皮", t3: "办公桌主管", t4: "罐罐品鉴师", t5: "琥珀大眼",
+        galleryTitle: "相册",
+        c1: "生日快乐 🎂", c2: "今天我替你上班 💻", c3: "恐龙装 🦖", c4: "我的小虎牙", c5: "摸摸肚子~", c6: "这把椅子归我了", c7: "球是我的，谁都别抢！⚽",
+        diaryTitle: "喵喵日记",
+        d1: "新年第一天！我的主页上线啦。两脚兽说以后会经常给我拍照放上来，我决定先睡一觉再说。",
+        d2: "在这里写下 Pcobebe 的日常小故事……",
+        footer: "© 2027 Pcobebe · pcobebe.com · 用爱和罐罐制作"
+      },
+      en: {
+        pageTitle: "Pcobebe · A Cat's Little Home",
+        navAbout: "Profile", navGallery: "Gallery", navDiary: "Diary",
+        tag: "Meow · Welcome to my little home",
+        title: "Hi, I'm<br><em>Pcobebe</em>",
+        intro: "A fluffy smoke-grey longhair with big amber eyes and one tiny fang that always peeks out. I love napping on desks, wet food, and belly rubs most of all.",
+        cta: "See my photos →",
+        aboutTitle: "Profile",
+        kName: "Name", kBreed: "Breed", kBirthday: "Birthday", kGender: "Gender",
+        kColor: "Coat", vColor: "Smoke grey 🩶", kSpecial: "Signature", vSpecial: "Tiny peeking fang 🦷",
+        tbd: "Coming soon",
+        t1: "Cuddly", t2: "Belly-rub fan", t3: "Desk supervisor", t4: "Wet-food critic", t5: "Amber eyes",
+        galleryTitle: "Gallery",
+        c1: "Happy birthday 🎂", c2: "I'll work for you today 💻", c3: "Dino suit 🦖", c4: "My little fang", c5: "Belly rubs, please~", c6: "This chair is mine now", c7: "Nobody touches my ball! ⚽",
+        diaryTitle: "Meow Diary",
+        d1: "New Year's Day! My homepage is live. My human says they'll post photos of me often. I'll take a nap first.",
+        d2: "Write Pcobebe's little daily stories here……",
+        footer: "© 2027 Pcobebe · pcobebe.com · Made with love and wet food"
+      }
+    };
+
+    // 泰文是页面里写死的默认内容，切换前先存一份
+    I18N.th = { pageTitle: document.title };
+    document.querySelectorAll("[data-i18n]").forEach(el => I18N.th[el.dataset.i18n] = el.textContent);
+    document.querySelectorAll("[data-i18n-html]").forEach(el => I18N.th[el.dataset.i18nHtml] = el.innerHTML);
+
+    function setLang(lang) {
+      const dict = I18N[lang] || I18N.th;
+      document.documentElement.lang = lang;
+      document.title = dict.pageTitle;
+      document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = dict[el.dataset.i18n]);
+      document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = dict[el.dataset.i18nHtml]);
+      document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+      localStorage.setItem("lang", lang);
+    }
+
+    document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+    const saved = localStorage.getItem("lang");
+    if (saved && saved !== "th" && I18N[saved]) setLang(saved);
+  </script>
+
 </body>
 </html>
