@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Coco · บ้านของน้องแมว</title>
+  <script>document.documentElement.classList.add("js")</script>
   <meta name="theme-color" content="#fbf6ee">
   <meta name="description" content="โฮมเพจของน้องแมว Coco: ชีวิตประจำวัน อัลบั้มรูป และโปรไฟล์">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
@@ -145,6 +146,8 @@
     .gallery figure:hover { transform: rotate(0) scale(1.03); }
     .gallery .ph { aspect-ratio: 4 / 5; border-radius: 12px; background: var(--ginger-soft); overflow: hidden; }
     .gallery .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .js .gallery .ph img { opacity: 0; transition: opacity .4s ease; }
+    .js .gallery .ph img.loaded { opacity: 1; }
     .gallery figcaption { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 8px; }
 
 
@@ -255,7 +258,7 @@
         </div>
       </div>
       <div class="hero-photo">
-        <img src="images/hero.jpg" alt="Coco">
+        <img src="images/hero.jpg" width="800" height="800" alt="Coco" fetchpriority="high" decoding="async">
       </div>
     </section>
 
@@ -281,16 +284,16 @@
     <section id="gallery">
       <h2 data-i18n="galleryTitle">อัลบั้มรูป</h2>
       <div class="gallery">
-        <figure><div class="ph"><img src="images/first.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c0">ครั้งแรกที่เจอกัน 💕</figcaption></figure>
-        <figure><div class="ph"><img src="images/birthday.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c1">สุขสันต์วันเกิด 🎂</figcaption></figure>
-        <figure><div class="ph"><img src="images/desk.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c2">วันนี้ฉันทำงานแทนนะ 💻</figcaption></figure>
-        <figure><div class="ph"><img src="images/dino.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c3">ชุดไดโนเสาร์ 🦖</figcaption></figure>
-        <figure><div class="ph"><img src="images/closeup.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c4">เขี้ยวเล็กของฉัน</figcaption></figure>
-        <figure><div class="ph"><img src="images/belly.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c5">ลูบพุงหน่อย~</figcaption></figure>
-        <figure><div class="ph"><img src="images/chair.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c6">เก้าอี้ตัวนี้เป็นของฉัน</figcaption></figure>
-        <figure><div class="ph"><img src="images/ball.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c7">ลูกบอลนี้ห้ามแย่ง! ⚽</figcaption></figure>
-        <figure><div class="ph"><img src="images/sleep.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c8">ฝันดีนะ 💤</figcaption></figure>
-        <figure><div class="ph"><img src="images/money.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c9">แมวกวักเงิน มาแล้วจ้า 💸</figcaption></figure>
+        <figure><div class="ph"><img src="images/thumb/first.jpg" data-full="images/first.jpg" width="640" height="854" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="c0">ครั้งแรกที่เจอกัน 💕</figcaption></figure>
+        <figure><div class="ph"><img src="images/thumb/birthday.jpg" data-full="images/birthday.jpg" width="640" height="640" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="c1">สุขสันต์วันเกิด 🎂</figcaption></figure>
+        <figure><div class="ph"><img src="images/thumb/desk.jpg" data-full="images/desk.jpg" width="640" height="854" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="c2">วันนี้ฉันทำงานแทนนะ 💻</figcaption></figure>
+        <figure><div class="ph"><img src="images/thumb/dino.jpg" data-full="images/dino.jpg" width="640" height="480" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="c3">ชุดไดโนเสาร์ 🦖</figcaption></figure>
+        <figure><div class="ph"><img src="images/thumb/closeup.jpg" data-full="images/closeup.jpg" width="640" height="854" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="c4">เขี้ยวเล็กของฉัน</figcaption></figure>
+        <figure><div class="ph"><img src="images/thumb/belly.jpg" data-full="images/belly.jpg" width="640" height="854" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="c5">ลูบพุงหน่อย~</figcaption></figure>
+        <figure><div class="ph"><img src="images/thumb/chair.jpg" data-full="images/chair.jpg" width="640" height="854" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="c6">เก้าอี้ตัวนี้เป็นของฉัน</figcaption></figure>
+        <figure><div class="ph"><img src="images/thumb/ball.jpg" data-full="images/ball.jpg" width="640" height="854" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="c7">ลูกบอลนี้ห้ามแย่ง! ⚽</figcaption></figure>
+        <figure><div class="ph"><img src="images/thumb/sleep.jpg" data-full="images/sleep.jpg" width="640" height="480" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="c8">ฝันดีนะ 💤</figcaption></figure>
+        <figure><div class="ph"><img src="images/thumb/money.jpg" data-full="images/money.jpg" width="640" height="880" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="c9">แมวกวักเงิน มาแล้วจ้า 💸</figcaption></figure>
       </div>
     </section>
 
@@ -298,7 +301,7 @@
       <h2 data-i18n="videoTitle">วิดีโอ</h2>
       <div class="videos">
         <figure>
-          <video src="videos/play.mp4" poster="videos/play-poster.jpg" controls muted loop playsinline preload="metadata"></video>
+          <video src="videos/play.mp4" poster="videos/play-poster.jpg" controls muted loop playsinline preload="none"></video>
           <figcaption data-i18n="v1">กระโดดจับไม้ตกแมว! 🎣</figcaption>
         </figure>
       </div>
@@ -400,9 +403,18 @@
     document.getElementById("contactBtn").addEventListener("click", () => sheet.classList.add("open"));
     sheet.addEventListener("click", e => { if (e.target === sheet || e.target.classList.contains("close")) sheet.classList.remove("open"); });
 
+    document.querySelectorAll(".gallery .ph img").forEach(img => {
+      const show = () => img.classList.add("loaded");
+      if (img.complete && img.naturalWidth) show(); else { img.addEventListener("load", show); img.addEventListener("error", show); }
+    });
+
     const lb = document.getElementById("lightbox");
     document.querySelectorAll(".gallery figure").forEach(f => f.addEventListener("click", () => {
-      lb.querySelector("img").src = f.querySelector("img").src;
+      const img = f.querySelector("img");
+      lb.querySelector("img").src = img.src;
+      const full = new Image();
+      full.onload = () => { if (lb.classList.contains("open")) lb.querySelector("img").src = full.src; };
+      full.src = img.dataset.full;
       lb.querySelector("p").textContent = f.querySelector("figcaption").textContent;
       lb.classList.add("open");
     }));
