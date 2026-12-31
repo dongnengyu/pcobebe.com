@@ -120,6 +120,12 @@
     .gallery figcaption { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 8px; }
 
 
+    /* 视频 */
+    .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 320px)); gap: 16px; }
+    .videos figure { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 10px 10px 12px; }
+    .videos video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; background: #000; display: block; }
+    .videos figcaption { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 8px; }
+
     footer {
       text-align: center; color: var(--muted); font-size: .88rem;
       padding: 64px 20px 40px;
@@ -169,6 +175,8 @@
       .gallery figure, .gallery figure:nth-child(odd), .gallery figure:nth-child(even) { transform: none; padding: 6px 6px 8px; border-radius: 14px; }
       .gallery .ph { border-radius: 10px; }
       .gallery figcaption { font-size: .78rem; line-height: 1.4; margin-top: 6px; }
+      .videos { grid-template-columns: 1fr; justify-items: center; }
+      .videos figure { width: 100%; max-width: 340px; }
       footer { padding: 40px 16px 24px; }
 
       .tabbar {
@@ -195,6 +203,7 @@
       <ul>
         <li><a href="#about" data-i18n="navAbout">โปรไฟล์</a></li>
         <li><a href="#gallery" data-i18n="navGallery">อัลบั้ม</a></li>
+        <li><a href="#video" data-i18n="navVideo">วิดีโอ</a></li>
       </ul>
       <div class="lang" role="group" aria-label="Language">
         <button data-lang="th" class="on">ไทย</button>
@@ -221,7 +230,7 @@
       <h2 data-i18n="aboutTitle">โปรไฟล์</h2>
       <div class="profile">
         <div class="card"><div class="k" data-i18n="kName">ชื่อ</div><div class="v">Coco</div></div>
-        <div class="card"><div class="k" data-i18n="kBreed">สายพันธุ์</div><div class="v" data-i18n="tbd">รอเพิ่มข้อมูล</div></div>
+        <div class="card"><div class="k" data-i18n="kBreed">สายพันธุ์</div><div class="v" data-i18n="vBreed">แมวขาสั้นขนยาว</div></div>
         <div class="card"><div class="k" data-i18n="kBirthday">ปีเกิด</div><div class="v" data-i18n="vBirthday">2025</div></div>
         <div class="card"><div class="k" data-i18n="kGender">เพศ</div><div class="v" data-i18n="vGender">เด็กผู้ชาย ♂</div></div>
         <div class="card"><div class="k" data-i18n="kColor">สีขน</div><div class="v" data-i18n="vColor">เทาควันบุหรี่ 🩶</div></div>
@@ -246,9 +255,19 @@
         <figure><div class="ph"><img src="images/belly.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c5">ลูบพุงหน่อย~</figcaption></figure>
         <figure><div class="ph"><img src="images/chair.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c6">เก้าอี้ตัวนี้เป็นของฉัน</figcaption></figure>
         <figure><div class="ph"><img src="images/ball.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c7">ลูกบอลนี้ห้ามแย่ง! ⚽</figcaption></figure>
+        <figure><div class="ph"><img src="images/sleep.jpg" alt="" loading="lazy"></div><figcaption data-i18n="c8">ฝันดีนะ 💤</figcaption></figure>
       </div>
     </section>
 
+    <section id="video">
+      <h2 data-i18n="videoTitle">วิดีโอ</h2>
+      <div class="videos">
+        <figure>
+          <video src="videos/play.mp4" poster="videos/play-poster.jpg" controls muted loop playsinline preload="metadata"></video>
+          <figcaption data-i18n="v1">กระโดดจับไม้ตกแมว! 🎣</figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -260,6 +279,7 @@
     <a href="#"><span>🏠</span><b data-i18n="navHome">หน้าแรก</b></a>
     <a href="#about"><span>🐱</span><b data-i18n="navAbout">โปรไฟล์</b></a>
     <a href="#gallery"><span>📷</span><b data-i18n="navGallery">อัลบั้ม</b></a>
+    <a href="#video"><span>🎬</span><b data-i18n="navVideo">วิดีโอ</b></a>
   </div>
 
   <div class="lightbox" id="lightbox">
@@ -278,12 +298,12 @@
         intro: "一只烟灰色的长毛猫，琥珀色的大眼睛，嘴边总露着一颗小虎牙。爱趴在办公桌上，爱吃罐罐，最爱被摸肚皮。",
         cta: "看看我的照片 →",
         aboutTitle: "小档案",
-        kName: "名字", kBreed: "品种", kBirthday: "出生年份", vBirthday: "2025 年", kGender: "性别", vGender: "男孩子 ♂",
+        kName: "名字", kBreed: "品种", vBreed: "短脚长毛猫", kBirthday: "出生年份", vBirthday: "2025 年", kGender: "性别", vGender: "男孩子 ♂",
         kColor: "毛色", vColor: "烟灰色 🩶", kSpecial: "特征", vSpecial: "露出的小虎牙 🦷",
         tbd: "待填写",
         t1: "粘人", t2: "爱被摸肚皮", t3: "办公桌主管", t4: "罐罐品鉴师", t5: "琥珀大眼",
         galleryTitle: "相册",
-        c1: "生日快乐 🎂", c2: "今天我替你上班 💻", c3: "恐龙装 🦖", c4: "我的小虎牙", c5: "摸摸肚子~", c6: "这把椅子归我了", c7: "球是我的，谁都别抢！⚽",
+        c1: "生日快乐 🎂", c2: "今天我替你上班 💻", c3: "恐龙装 🦖", c4: "我的小虎牙", c5: "摸摸肚子~", c6: "这把椅子归我了", c7: "球是我的，谁都别抢！⚽", c8: "晚安 💤", videoTitle: "视频", navVideo: "视频", v1: "飞扑逗猫棒！🎣",
         footer: "© 2027 Coco · pcobebe.com · 用爱和罐罐制作"
       },
       en: {
@@ -294,12 +314,12 @@
         intro: "A fluffy smoke-grey longhair with big amber eyes and one tiny fang that always peeks out. I love napping on desks, wet food, and belly rubs most of all.",
         cta: "See my photos →",
         aboutTitle: "Profile",
-        kName: "Name", kBreed: "Breed", kBirthday: "Born", vBirthday: "2025", kGender: "Gender", vGender: "Boy ♂",
+        kName: "Name", kBreed: "Breed", vBreed: "Short-legged longhair", kBirthday: "Born", vBirthday: "2025", kGender: "Gender", vGender: "Boy ♂",
         kColor: "Coat", vColor: "Smoke grey 🩶", kSpecial: "Signature", vSpecial: "Tiny peeking fang 🦷",
         tbd: "Coming soon",
         t1: "Cuddly", t2: "Belly-rub fan", t3: "Desk supervisor", t4: "Wet-food critic", t5: "Amber eyes",
         galleryTitle: "Gallery",
-        c1: "Happy birthday 🎂", c2: "I'll work for you today 💻", c3: "Dino suit 🦖", c4: "My little fang", c5: "Belly rubs, please~", c6: "This chair is mine now", c7: "Nobody touches my ball! ⚽",
+        c1: "Happy birthday 🎂", c2: "I'll work for you today 💻", c3: "Dino suit 🦖", c4: "My little fang", c5: "Belly rubs, please~", c6: "This chair is mine now", c7: "Nobody touches my ball! ⚽", c8: "Sweet dreams 💤", videoTitle: "Videos", navVideo: "Videos", v1: "Catching the wand toy! 🎣",
         footer: "© 2027 Coco · pcobebe.com · Made with love and wet food"
       }
     };
